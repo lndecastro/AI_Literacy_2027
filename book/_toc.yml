@@ -1,0 +1,29 @@
+# Table of contents — module ORDER lives here, not in filenames.
+# To renumber modules, change this file and the "Module N:" titles; filenames and labels stay stable.
+format: jb-book
+root: intro
+parts:
+  - caption: Start Here
+    chapters:
+      - file: getting_started
+  - caption: Understanding AI
+    chapters:
+      - file: ai_history
+      - file: ai_branches
+      - file: machine_learning
+      - file: generative_ai
+  - caption: Responsible AI
+    chapters:
+      - file: responsible_ai
+  - caption: Working with AI
+    chapters:
+      - file: prompt_engineering
+      - file: agentic_ai
+      - file: context_engineering
+  - caption: Applying AI
+    chapters:
+      - file: foundation_models_tools
+      - file: case_studies
+  - caption: Resources
+    chapters:
+      - file: landscape_snapshot
