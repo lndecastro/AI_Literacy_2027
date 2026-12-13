@@ -20,7 +20,7 @@ By the end of this module, you will be able to:
 
 ```{admonition} A first word about context
 :class: tip
-Everything the model can see when it answers is called its **context**: your prompt, the conversation so far, any files you attach and any instructions saved in the tool. This module focuses on the prompt itself. Module 8 shows how to design and manage the rest of the context.
+Everything the model can see when it answers is called its **context**: your prompt, the conversation so far, any files you attach and any instructions saved in the tool. This module focuses on the prompt itself. {ref}`module-context` shows how to design and manage the rest of the context.
 ```
 
 ## Part I — Communicating with AI
@@ -39,7 +39,7 @@ A good prompt typically contains:
 3. **Input data** — the material to work on. *"Text: …"*
 4. **Output format** — the shape of the answer. *"Bullet points, under 60 words in total."*
 
-![Anatomy of a prompt](images/PromptAnatomy.png)
+![Anatomy of a prompt in four numbered parts: 1 instruction (the task), 2 context (background information), 3 input data (the material to process), 4 output format (the desired structure)](images/PromptAnatomy.png)
 
 ### From prompt to brief
 
@@ -57,6 +57,8 @@ For anything beyond a quick question, write a **brief**. It adds what a capable 
 | **Verification** | How will we check it? | "Quote the policy section for each rule" |
 
 ### Exercise 1: deconstruct and improve this prompt
+
+*Recommended · about 15 minutes*
 
 ```
 You are a legal assistant. Given the client's message, extract the key legal issue and relevant date in bullet points.
@@ -87,8 +89,8 @@ Translate the following sentence into Portuguese: "How are you?"
 ```
 Translate the following:
 English: Good morning → Portuguese: Bom dia
-English: Thank you → Portuguese: Obrigado
-English: I'm hungry → Portuguese:
+English: See you tomorrow → Portuguese: Até amanhã
+English: Good night → Portuguese:
 ```
 
 **Role** — assign a perspective to guide tone and focus.
@@ -110,7 +112,7 @@ What is the square root of 144? Explain the steps before giving the answer.
 
 A prompt can use several techniques at once.
 
-![Prompt types](images/PromptTypes.png)
+![Five prompt types: instructional (directly ask for a task), role-based (assign an identity or role), chain-of-thought (encourage step-by-step reasoning), zero-shot (instruction and input with no examples) and few-shot (include input–output examples)](images/PromptTypes.png)
 
 | Technique | Good for | Example |
 | --- | --- | --- |
@@ -131,38 +133,60 @@ When the technique was introduced, asking a model to "think step by step" often 
 
 ### Exercise 2: reasoning on or off
 
+*Optional · about 20 minutes*
+
 1. Choose a multi-step problem with a checkable answer (for example, a percentage calculation from a small table, or a scheduling puzzle).
-2. Ask it with reasoning (or "thinking") mode **on** and **off**, if your tool offers both. If not, compare a direct prompt with a "work through this step by step" prompt.
-3. Record: Was the answer correct? How long did it take? Was the explanation useful for checking it?
+2. Choose **one** of these two comparisons. They test different things, so do not mix them:
+   - **Version A — the model's reasoning mode.** Use exactly the same prompt with reasoning (or "thinking") mode **on**, then **off**. Only the mode changes. Use this version if your tool offers both modes.
+   - **Version B — the wording of the prompt.** With the mode unchanged, compare a direct prompt with the same prompt plus "work through this step by step before answering". Only the wording changes. Use this version if your tool has no reasoning mode.
+3. Run each condition **three times** in new conversations.
+4. Record for each run: Was the answer correct? How long did it take? Was the explanation useful for checking it? State which version you ran, because the conclusions are not interchangeable.
 
 ### Exercise 3: prompt patterns on a dataset
 
-Use {download}`FinancialSample.xlsx <data/FinancialSample.xlsx>` (Microsoft's public Power BI sample of sales by product, country, segment and month). Upload it to an assistant that can analyze files, and run each prompt in a new conversation:
+*Recommended · about 45 minutes*
+
+Use {download}`FinancialSample.xlsx <data/FinancialSample.xlsx>` (Microsoft's public Power BI sample of sales by product, country, segment and month). Upload it to an assistant that can analyze files, and run each prompt in a new conversation.
+
+To compare **techniques** fairly, the analytical task must stay the same. Every prompt below asks for the same four things; only the prompting technique changes:
+
+- the three countries with the highest total sales;
+- the total sales for each;
+- which customer segment contributes most to sales in each of those three countries;
+- a method for verifying the totals.
+
+```{tip}
+In this spreadsheet the sales column is named ` Sales`, with a **leading space**. If an assistant's code fails with a "column not found" error, this is the likely reason.
+```
 
 **1. Instructional**
 ```
-Analyze the attached dataset and list the three countries with the highest total sales.
+Using the attached dataset, list the three countries with the highest total sales
+and give the total sales for each. For each of those countries, state which customer
+segment contributes most to its sales. Then tell me how I can verify the totals myself.
 ```
 **2. Role and audience**
 ```
 You are a financial analyst preparing a short executive summary.
-Using the attached dataset, identify the three countries with the highest total sales,
-and explain what may be driving these results (product mix, segment or profit margin).
+Using the attached dataset, identify the three countries with the highest total sales
+and give the total sales for each. For each of those countries, state which customer
+segment contributes most to its sales. Tell me how I can verify the totals myself.
 Write bullet points suitable for a management report.
 ```
 **3. Decomposition with verification**
 ```
 1. Compute total sales per country from the attached dataset, using code if you can.
-2. Rank the countries in descending order and show the totals.
-3. Discuss one business implication of the pattern.
-State how I can verify the totals myself.
+2. Rank the countries in descending order and give the totals for the top three.
+3. For each of those three countries, identify the customer segment that contributes most to its sales.
+4. Tell me how I can verify the totals myself.
 ```
 **4. Few-shot**
 ```
-Example of the structure I want:
-- Top-performing region: …
-- Key product contributors: …
-- One actionable insight: …
+Example of the structure I want, for a different dataset:
+- 1. Country A: $1,234,567. Largest segment: Retail.
+- 2. Country B: $1,100,200. Largest segment: Wholesale.
+- 3. Country C: $998,450. Largest segment: Retail.
+- How to verify: sum the Sales column for each country with a pivot table.
 Now apply the same structure to the attached dataset.
 ```
 
@@ -186,7 +210,7 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 
 Prompting is rarely one-shot. Draft, review the output, refine and test again.
 
-![The iterative prompting process](images/IterativePrompt.png)
+![The iterative prompting process as a four-step cycle: 1 draft an initial prompt, 2 review the output for accuracy, detail, tone and format, 3 refine the prompt, 4 test again and compare, then repeat if needed](images/IterativePrompt.png)
 
 | Version | Prompt |
 | --- | --- |
@@ -241,6 +265,8 @@ Then list two questions you would need me to answer to make the prompt better.
 
 ### Exercise 4: reverse prompting, then meta-prompting
 
+*Optional · about 20 minutes*
+
 **Output to analyze:**
 ```
 1. Identify a clear market pain point that your AI solution can address.
@@ -258,7 +284,7 @@ Many assistants accept and produce images, audio and video.
 - **Images as input:** attach a chart, photo or handwritten note and say exactly what to do with it: *"Describe the trend in this chart and state the value for 2024; if a value is unreadable, say so."*
 - **Images as output:** describe subject, composition, style, colors and text to include; expect to iterate; check text in images carefully.
 - **Voice:** spoken prompts tend to be looser; restate key constraints, and review transcripts of what the assistant heard.
-- **Video and audio generation:** specify duration, scenes and style; check for rights and for realistic depictions of real people (Module 5).
+- **Video and audio generation:** specify duration, scenes and style; check for rights and for realistic depictions of real people ({ref}`module-ethics`).
 
 ## Part IV — Evaluating Prompt Effectiveness
 
@@ -289,18 +315,23 @@ A simple **comparative test**: run two versions of a prompt three times each on 
 
 ## 🛠 Core activity: write and test a brief
 
-Choose a real task from your work or studies.
+*Required · about 60 minutes*
 
-1. Write a one-line prompt for it. Run it.
-2. Rewrite it as a full brief using the table in Part I. Run it.
-3. Score both outputs against your success criteria and check one fact in each.
-4. Submit both prompts, both outputs, your scores and a three-sentence reflection.
+Choose a real task from your work or studies. Use only material you are allowed to share with the tool.
+
+1. Write a one-line prompt for it.
+2. Rewrite it as a full brief using the table in Part I.
+3. Run **each version three times**, each in a new conversation, as in the comparative test in Part IV.
+4. Score every output against your success criteria, and average the scores for each version. Check at least one fact, number or citation in each output.
+5. Submit both prompts, all six outputs (or excerpts), your scores and a three-sentence reflection.
+
+Three runs show how consistent each version is, but they are still a small sample. Treat your conclusion as evidence for this task, not as proof that one prompt is always better.
 
 *This activity counts toward the practical exercise grade. Any free assistant is sufficient.*
 
 ## Evaluate and use responsibly
 
-- **Verification step:** for every output you use, check at least one fact, number or citation against its source, and record what you checked.
+- **Verification step:** for every output you use, check at least one fact, number or citation against its source, and record what you checked. One check is the minimum for these exercises; it does not show that the whole output is reliable. The more an output matters, and the more harm an error could cause, the more of it you should verify.
 - **Responsible-use check:** before pasting material into a prompt, ask question 2 of the {ref}`responsible-use checklist <responsible-use-checklist>`: *Am I allowed to share this information with this tool?*
 
 ## Knowledge check

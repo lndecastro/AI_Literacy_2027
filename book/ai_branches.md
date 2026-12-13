@@ -3,7 +3,7 @@
 
 *Last reviewed: December 2026 · Video parts: 3*
 
-Artificial intelligence is not one technology. It is a family of ideas, methods and disciplines aimed at making machines perceive, reason, learn and act. Generative AI is only the most visible member of that family today. This module maps the wider field, so that you can place any new AI system you meet, including the agents of Module 7, on that map.
+Artificial intelligence is not one technology. It is a family of ideas, methods and disciplines aimed at making machines perceive, reason, learn and act. Generative AI is only the most visible member of that family today. This module maps the wider field, so that you can place any new AI system you meet, including the agents of {ref}`module-agents`, on that map.
 
 ## Learning objectives
 
@@ -27,7 +27,7 @@ The terms in this module are not all the same kind of thing. Mixing them up is t
 | **Application areas** | Problems AI is applied to | Natural language processing, computer vision, robotics, recommendation |
 | **System designs** | Ways of assembling methods into a working system | Generative AI applications, **agentic AI** |
 
-**Agentic AI is a system design, not a new branch.** An agent combines a learned model (machine learning) with planning and search (symbolic AI), tool use and memory. Many of the ideas behind agents, such as planning, search and multi-agent systems, come from symbolic AI research of the 1970s–1990s.
+**Agentic AI is a system design rather than a distinct scientific branch.** Modern LLM-powered agents may combine learned models with planning, search, tools and memory. Other types of agents operate using rules, optimization methods or different computational approaches, and not every agent uses machine learning, explicit planning or persistent memory. Many of the ideas behind agents, such as planning, search and multi-agent systems, come from AI research of the 1970s–1990s.
 
 ## Part I — AI, Machine Learning, Neural Networks and Deep Learning
 
@@ -45,7 +45,7 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 ### Symbolic AI: knowledge, planning and search
 
 - Represents knowledge in a form people can read: facts, rules, ontologies, plans.
-- **Search** explores possible sequences of actions to reach a goal; **planning** builds such sequences in advance.
+- **Search** systematically explores a space of possibilities to find one that satisfies a goal or criterion. Those possibilities can be sequences of actions, but also solutions, configurations, assignments or classifications. **Planning** is a form of reasoning that builds sequences of actions in advance.
 - Powers expert systems, route planners, scheduling and game playing, and returns today inside agentic systems that plan multi-step work.
 
 ### Machine learning
@@ -54,7 +54,7 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 - Models discover patterns that let them predict, classify or group new cases.
 - Examples: spam filtering, fraud detection, recommendation systems.
 
-> Conventional programming: people write the rules. Machine learning: the system learns the rules from examples.
+> Conventional programming: people write the rules. Machine learning: the system learns patterns, representations or behaviors from data and experience.
 
 ### Neural networks
 
@@ -65,7 +65,7 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 
 - A subset of machine learning that uses neural networks with many layers.
 - Drove breakthroughs in image recognition, speech, translation and language generation.
-- Depends on large datasets and specialized hardware such as GPUs.
+- Large models are often trained on large datasets with specialized hardware such as GPUs, but these needs depend on the architecture, the task and the training strategy. Small networks, and models adapted from pretrained ones, can work with modest data and ordinary computers.
 
 ## Part II — Computational Intelligence, Natural Computing and Soft Computing
 
@@ -81,7 +81,7 @@ While much of machine learning adapts to data, these paradigms draw on how **nat
 A field that develops algorithms inspired by nature and human cognition to tackle complex problems. Its core approaches:
 
 - **Evolutionary algorithms** use selection, variation and inheritance to search for good solutions.
-- **Fuzzy systems** handle uncertainty with degrees of truth instead of strict true/false.
+- **Fuzzy systems** represent vagueness through degrees of membership and truth instead of strict true/false. A day can be "warm" to degree 0.7. This is different from probability, which describes how likely an uncertain event is.
 - **Artificial neural networks** learn from examples, as above.
 
 ### Natural computing
@@ -127,11 +127,11 @@ Modern AI depends on large amounts of data and on the methods that turn data int
 ### Natural language processing
 
 - The application area that enables machines to understand and generate human language: classification, sentiment analysis, translation, summarization, dialogue.
-- Modern NLP is powered by transformers and large language models, covered in Module 4.
+- Modern NLP is powered by transformers and large language models, covered in {ref}`module-genai`.
 
 ## The AI ecosystem at a glance
 
-| Branch | Focus | Inspiration | Example applications |
+| Area or approach | Focus | Inspiration | Example applications |
 | :--- | :--- | :--- | :--- |
 | Symbolic AI | Knowledge, logic, planning, search | Human reasoning | Expert systems, planning, scheduling |
 | Machine learning | Learning from data | Statistics | Prediction, recommendation |
@@ -143,6 +143,8 @@ Modern AI depends on large amounts of data and on the methods that turn data int
 | NLP | Language understanding and generation | Human communication | Assistants, translation |
 
 ## 🛠 Hands-on activity: classify the systems around you
+
+*Recommended · about 20 minutes*
 
 1. List five AI-powered tools or features you used this week (for example, a map's route planner, a photo search, an email filter, a chatbot).
 2. For each, guess which paradigms it uses (symbolic, machine learning, deep learning, nature-inspired) and which application area it belongs to.
@@ -162,18 +164,18 @@ Modern AI depends on large amounts of data and on the methods that turn data int
 5. Why is agentic AI described as a system design rather than a new branch?
 
 ```{dropdown} Answers
-1. In conventional programming people write the rules; in machine learning the system learns them from data.
+1. In conventional programming people write the rules; in machine learning the system learns patterns, representations or behaviors from data and experience.
 2. Computing inspired by nature; simulation and emulation of nature by computers; computing with natural materials.
 3. Lotfi A. Zadeh; fuzzy logic, neural networks and evolutionary computation.
 4. An application area.
-5. It combines existing methods (learned models, planning, search, tool use, memory) into a system; it is not a new way of learning or reasoning by itself.
+5. It assembles existing methods into a working system. Modern LLM-based agents often combine learned models, planning, search, tool use and memory, while other agents use rules or optimization. It is not a new way of learning or reasoning by itself.
 ```
 
 ## Key takeaways and reflection
 
 - AI is a broad field; generative AI is one part of it.
 - Distinguish fields, methods, data disciplines, application areas and system designs.
-- Agentic systems bring older symbolic ideas, such as planning and search, together with modern learned models.
+- Modern LLM-based agents often bring older ideas, such as planning and search, together with learned models; agents in general can be built in many ways.
 
 > Which branch of AI is closest to your own field? Which would you like to understand better?
 
@@ -184,4 +186,4 @@ Modern AI depends on large amounts of data and on the methods that turn data int
 - Engelbrecht, A. P. (2007). *Computational Intelligence: An Introduction* (2nd ed.). Wiley.
 - Mitchell, T. M. (1997). *Machine Learning*. McGraw-Hill.
 - de Castro, L. N. (2006). *Fundamentals of Natural Computing: Basic Concepts, Algorithms, and Applications*. CRC Press.
-- de Castro, L. N., & Ferrari, D. G. (2016). *Data Mining: Basic Concepts, Algorithms, and Applications*. Saraiva (in Portuguese).
+- de Castro, L. N., & Ferrari, D. G. (2016). *Introdução à Mineração de Dados: Conceitos Básicos, Algoritmos e Aplicações* [Introduction to Data Mining: Basic Concepts, Algorithms and Applications]. Saraiva.

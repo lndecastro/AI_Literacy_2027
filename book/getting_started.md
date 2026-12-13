@@ -7,7 +7,9 @@ This page prepares you to use AI tools safely during the program. It takes about
 
 ## 1. Get access to at least one AI assistant
 
-Most activities work with any general-purpose AI assistant. Create a free account with at least one of the assistants listed in the {ref}`landscape-snapshot`. If your organization provides an approved AI tool, use that one for anything work-related.
+Most activities work with any general-purpose AI assistant. Obtain access to at least one AI assistant that you are **eligible and authorized** to use. Check the provider's minimum age and the regions where it is offered, and any rules your school or employer has. Free options are listed in the {ref}`landscape-snapshot`.
+
+If your institution provides an approved tool, use it for institutional work. If creating an account is not possible or not appropriate for you, contact the instructor for an alternative learning pathway.
 
 ```{tip}
 Two different assistants are better than one. Several activities ask you to compare how two tools answer the same request. Free tiers are enough.
@@ -33,6 +35,10 @@ Open the settings of each assistant you use and find:
 - **Memory.** Some assistants remember facts about you across conversations. Know whether it is on, and how to view or delete what is stored.
 - **Connected apps.** If you connect email, calendars or file storage, the assistant may read them. Connect only what a task needs.
 
+```{important}
+Turning off training or memory is good practice, but it does **not** make a consumer AI service suitable for confidential or regulated information. How long the provider keeps your data, whether it may be reviewed, what the contract guarantees, and whether your institution has approved the tool are separate questions. Privacy settings reduce some risks. They do not authorize you to share protected data.
+```
+
 ## 4. Never paste these into a public AI tool
 
 - Student records, grades or anything covered by FERPA
@@ -50,7 +56,7 @@ For each activity, note in a line or two: the tool, what you asked, what you che
 
 ## 6. Take the pre-assessment
 
-Complete the short pre-assessment in Canvas before Module 1. It is not graded. It tells your instructor which tools you can access, so that every learner is offered a path that works for them.
+Complete the short pre-assessment in Canvas before you start the first module. It is not graded. It tells your instructor which tools you can access, so that every learner is offered a path that works for them.
 
 ## Before you begin
 

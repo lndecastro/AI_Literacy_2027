@@ -72,7 +72,7 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 Five practical questions affect every user, and all five have answers you can look up:
 
 1. **Cost and access.** Which capabilities are free and which are paid? When a course or workplace requires a paid tool, that is a question of **equity**, not just budget.
-2. **Data retention and training.** Are your conversations stored, and can they be used to train future models? Consumer and enterprise plans often have opposite defaults. Find the opt-out setting before you paste anything sensitive.
+2. **Data retention and training.** Are your conversations stored, and can they be used to train future models? Consumer and enterprise plans often have opposite defaults. Find the opt-out setting before you paste anything. Opting out of training is **not** authorization to submit sensitive information: the provider may still retain or review data, and institutional approval and the applicable data-handling rules (FERPA, HIPAA, contracts, your employer's policy) still apply.
 3. **What should never be pasted.** Student records, patient data, unpublished research, personnel matters, and anything under FERPA, HIPAA or a non-disclosure agreement. Institutional accounts may carry contractual protections that personal accounts do not.
 4. **Memory.** Assistants that remember facts about you across conversations can be useful, and can also hold information you would not want stored. Know how to view and delete memory.
 5. **Vendor lock-in.** Assistants, workspaces and instructions built on one platform rarely transfer to another, and models are retired with limited notice.
@@ -84,14 +84,14 @@ AI systems are only as reliable as their data. Incomplete, outdated or unreprese
 ### Copyright and ownership
 
 - Generative models are trained on large amounts of existing work, and the legal status of that training is contested in courts in several countries.
-- Outputs can resemble or reproduce protected material, such as a style, a character or a passage.
+- Outputs can resemble or reproduce protected material, such as a passage of text, an image or a recognizable character. In the United States, an artistic **style** is not ordinarily protected by copyright in itself, but specific expressive works are, and other rights, such as trademark or the right of publicity, may also apply.
 - Who owns AI-generated content, and whether it can be protected, varies by jurisdiction and is still developing.
 
 **What to do:** do not present AI output as your own original work where originality is expected; do not ask AI to reproduce protected works; follow your institution's and publisher's rules.
 
 ### Security: when AI can act
 
-When AI systems can read documents, browse the web and take actions with your accounts, new risks appear. Text in a web page, email or file can contain hidden instructions that try to redirect the AI (**prompt injection**), and an AI with too many permissions can do too much (**excessive agency**). The principle is simple: **give AI systems only the access a task requires, and keep a person able to approve important actions.** Module 7 explains how these attacks work and how to supervise agents safely.
+When AI systems can read documents, browse the web and take actions with your accounts, new risks appear. Text in a web page, email or file can contain hidden instructions that try to redirect the AI (**prompt injection**), and an AI with too many permissions can do too much (**excessive agency**). The principle is simple: **give AI systems only the access a task requires, and keep a person able to approve important actions.** {ref}`module-agents` explains how these attacks work and how to supervise agents safely.
 
 ## Part III — Human Responsibility and Society
 
@@ -102,7 +102,13 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 
 ### Accountability
 
-AI does not carry responsibility; people and organizations do. The person who uses AI to produce work is responsible for that work. The organization that deploys AI in a decision is responsible for that decision. Assign accountability **before** AI is used, not after something goes wrong.
+AI does not carry responsibility; people and organizations do. Responsibility is **shared according to role**:
+
+- **Developers** are responsible for how a system is designed, trained, tested and documented.
+- **Deployers**, the organizations that put AI into a service or decision process, are responsible for choosing it appropriately, configuring it, monitoring it and training the people who use it.
+- **Users** are responsible for how they use it and for the work they produce and submit with its help.
+
+The end user is not responsible for everything, and neither is the developer. Assign accountability **before** AI is used, not after something goes wrong.
 
 ### Augmentation, not replacement
 
@@ -119,13 +125,13 @@ Some people use AI as a companion or confidant. AI can offer comfort and practic
 
 ### Work, society and education
 
-- AI changes the content of many jobs more often than it removes them entirely; reskilling and continuous learning matter.
+- How AI affects jobs is an open empirical question. Evidence so far suggests that it changes the tasks within many jobs, while the extent of job losses and gains varies by sector, region and time. Reskilling and continuous learning matter either way.
 - AI can widen or narrow inequality, depending on who has access, skills and a voice in how it is used.
 - In education, AI offers personalized support and raises integrity challenges; critical AI literacy is the response.
 
 ### Energy and environmental footprint
 
-Training and running large AI models uses significant electricity and water and requires specialized hardware. The footprint of a single request is small; the total across billions of requests is not. Use the smallest tool that does the job well, and include environmental cost in decisions about deploying AI at scale.
+Training and operating AI systems requires electricity, computing hardware and, in some deployments, water for cooling. The environmental footprint varies by model, workload, infrastructure and energy source: a short text request to a small model and a long video generation or an extended agent session can differ by orders of magnitude. Using an appropriately sized system and avoiding unnecessary computation are practical ways to reduce resource consumption. Include environmental cost in decisions about deploying AI at scale.
 
 ## Part IV — AI Governance and Responsible Practice
 
@@ -145,11 +151,15 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 
 ### Key frameworks
 
-- **EU AI Act** (in force since August 2024). Takes a risk-based approach: some uses are banned, "high-risk" systems face strict requirements, others face transparency duties. In 2026 the EU adopted amendments (the "AI Omnibus") that postponed many high-risk obligations. Current application dates are on the {ref}`landscape-snapshot`.
-- **United States.** There is no comprehensive federal AI law. Executive Order 14365 (December 11, 2025) seeks a national policy framework that would preempt conflicting state AI laws; how far federal action can override state laws remains contested. Several states have their own AI laws.
-- **NIST AI Risk Management Framework** (January 2023). A voluntary US framework for identifying and managing AI risks: govern, map, measure, manage.
-- **US Department of Labor AI Literacy Framework** (February 2026). Defines five content areas and seven delivery principles for workforce AI literacy. This program is aligned to it.
-- **EC/OECD AI Literacy Framework** (June 2026). Describes AI literacy competences for primary and secondary education in four domains: engage with, create with, manage and shape AI.
+```{note}
+These are short educational overviews, not legal advice. Follow the links to the primary sources, and check the {ref}`landscape-snapshot` for current dates.
+```
+
+- **[EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)**, Regulation (EU) 2024/1689 (in force since August 2024). Takes a risk-based approach: some uses are banned, "high-risk" systems face strict requirements, others face transparency duties. In 2026 the EU adopted amendments (the "AI Omnibus") that postponed many high-risk obligations. Current application dates are on the {ref}`landscape-snapshot`.
+- **United States.** There is no comprehensive federal AI law. The [U.S. Copyright Office](https://www.copyright.gov/ai/) has published a series of reports on copyright and AI. Executive Order 14365 (December 11, 2025) seeks a national policy framework that would preempt conflicting state AI laws; how far federal action can override state laws remains contested. Several states have their own AI laws.
+- **[NIST AI Risk Management Framework](https://doi.org/10.6028/NIST.AI.100-1)** (January 2023). A voluntary US framework for identifying and managing AI risks: govern, map, measure, manage.
+- **[US Department of Labor AI Literacy Framework](https://www.dol.gov/agencies/eta/advisories/ten-07-25)** (February 2026). Defines five content areas and seven delivery principles for workforce AI literacy. This program is aligned to it.
+- **[EC/OECD AI Literacy Framework](https://ailiteracyframework.org/)** (June 2026). Describes AI literacy competences for primary and secondary education in four domains: engage with, create with, manage and shape AI.
 
 ### Responsible practice in organizations
 
@@ -160,6 +170,8 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 - Training: AI literacy for everyone who uses or oversees AI.
 
 ## 🛠 Core activity: appropriate, inappropriate, or with safeguards?
+
+*Required · about 40 minutes*
 
 For each scenario, apply the six-question checklist and decide: **appropriate**, **inappropriate**, or **appropriate with safeguards** (name them).
 
@@ -191,7 +203,7 @@ For each scenario, apply the six-question checklist and decide: **appropriate**,
 1. Appropriate, inappropriate, or appropriate with safeguards.
 2. Detectors are unreliable, produce false positives and can be biased against some writers, such as non-native English speakers.
 3. A law is binding within its jurisdiction (the EU AI Act); a voluntary framework is adopted by choice (the NIST AI RMF).
-4. The person who uses AI and submits the work, and the organization that deploys AI in a decision.
+4. Responsibility is shared according to role: the person who uses AI is responsible for the work they submit, the organization that deploys AI is responsible for how it is used in its decisions, and developers are responsible for the system's design and documentation.
 5. Give only the access the task needs, and keep a person able to approve important actions.
 ```
 
@@ -199,7 +211,7 @@ For each scenario, apply the six-question checklist and decide: **appropriate**,
 
 - Responsible use starts with the question of whether to use AI at all.
 - Errors, bias, privacy, ownership and security each call for specific safeguards.
-- Accountability stays with people.
+- Accountability stays with people, shared among developers, deployers and users according to their roles.
 - Know the difference between law, standards and policy, and check legal facts against dated sources.
 
 > Think of an AI use in your field that you consider clearly appropriate, and one you consider clearly inappropriate. What is the difference between them?
@@ -210,5 +222,6 @@ For each scenario, apply the six-question checklist and decide: **appropriate**,
 - U.S. Department of Labor (2026). *Training and Employment Notice 07-25: Artificial Intelligence Literacy Framework*.
 - European Commission & OECD (2026). *Empowering Learners for the Age of AI: An AI Literacy Framework for Primary and Secondary Education*.
 - World Health Organization (2025). *Ethics and Governance of Artificial Intelligence for Health: Guidance on Large Multi-Modal Models*. {download}`Download <data/WHO_Ethics_and_Governance_2025.pdf>`
+- U.S. Copyright Office (2025). *Copyright and Artificial Intelligence, Part 2: Copyrightability*. https://www.copyright.gov/ai/
 - Liang, W., et al. (2023). GPT detectors are biased against non-native English writers. *Patterns*, 4(7).
 - Capraro, V., et al. (2024). The impact of generative artificial intelligence on socioeconomic inequalities and policy making. *PNAS Nexus*, 3(6).

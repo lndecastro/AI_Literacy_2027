@@ -1,4 +1,4 @@
-# Policy brief: AI tools on public library computers (AGENT OUTPUT — FOR AUDIT)
+# Policy brief: AI tools on public library computers (SIMULATED AGENT OUTPUT — CONSTRUCTED FOR AUDIT PRACTICE)
 Prepared by: research agent · Status reported by agent: "Complete. All sources verified."
 
 ## 1. What policies typically cover

@@ -27,7 +27,7 @@ Equip learners with the foundational knowledge, practical competencies and criti
 
 The ten modules are organized in four groups. Each group answers a different question, and each module builds on the ones before it.
 
-![The AI Literacy learning journey: ten modules in four groups](images/AILiteracyJourney2027.png)
+![The AI Literacy learning journey. Four groups in sequence: Understanding AI (Modules 1–4: history, branches, how machines learn, generative AI and LLMs); Responsible AI (Module 5: ethics); Working with AI (Modules 6–8: prompt engineering, AI agents, context engineering); and Applying AI (Modules 9–10: models and tools, case studies with the capstone)](images/AILiteracyJourney2027.png)
 
 | Module | Guiding question |
 | :---: | --- |
@@ -58,12 +58,12 @@ The ten modules are organized in four groups. Each group answers a different que
 
 **Product names, versions, prices and legal deadlines** change too fast for a textbook. They live in one place, the {ref}`landscape-snapshot`, which is reviewed every term. The modules teach the durable ideas.
 
-**Plan for 15 to 20 hours** in total, including videos, reading, activities and the capstone.
+**Plan for 15 to 20 hours** in total, including videos, reading, the required activities and the capstone. Each activity is marked **Required**, **Recommended** or **Optional**, with an estimated completion time. The 15–20 hour estimate covers the required activities; recommended and optional activities add time. The estimate will be checked against the experience of the first cohort and updated if needed.
 
 (responsible-use-checklist-intro)=
 ## The responsible-use checklist
 
-Before using AI for any task that matters, ask these six questions. They are introduced in {ref}`Module 5 <responsible-use-checklist>` and used in every module after it.
+Before using AI for any task that matters, ask these six questions. They are introduced in {ref}`module-ethics` (see {ref}`the checklist section <responsible-use-checklist>`) and used in every module after it.
 
 1. Is AI appropriate for this task?
 2. Am I allowed to share this information with this tool?
@@ -81,11 +81,19 @@ Before using AI for any task that matters, ask these six questions. They are int
 | Practical exercises, selected Core activities in Modules 5–9 | 15% |
 | Capstone, a Module 10 case or your own task | 70% |
 
-The capstone must pass the responsible-use criterion to pass overall, whatever its total score. The capstone brief and rubric are available from Week 1 in Canvas.
+To complete the program, you must meet **all three** of these requirements:
+
+1. An overall grade of **at least 70%**.
+2. A capstone score of **at least 70 of the 100 capstone rubric points**.
+3. A **pass** on the capstone's **responsible-use criterion**. This criterion is a pass/fail requirement and is scored separately from the 100 rubric points. A capstone that does not pass it does not pass, whatever its score.
+
+If your capstone does not meet requirement 2 or 3, you may **resubmit it once**, within **two weeks** of receiving feedback. The capstone brief and rubric are available from Week 1 in Canvas, and the same rules apply there.
+
+The knowledge checks in this book show their answers, because they are meant for self-study. The graded quizzes in Canvas use different questions.
 
 ## Framework alignment
 
-The program covers all five foundational content areas of the [US Department of Labor AI Literacy Framework](https://www.dol.gov/agencies/eta/advisories/ten-07-25) (TEN 07-25, February 13, 2026) and builds in its seven delivery principles.
+The program covers all five foundational content areas of the [US Department of Labor AI Literacy Framework](https://www.dol.gov/agencies/eta/advisories/ten-07-25) (TEN 07-25, February 13, 2026) and is designed around its seven delivery principles. Several of these principles, such as preparing facilitators, also depend on how the program is delivered in Canvas and in the classroom, not only on this book.
 
 | Module | Understand AI principles | Explore AI uses | Direct AI effectively | Evaluate AI outputs | Use AI responsibly |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -110,6 +118,14 @@ This program takes a **human-centered** view: AI should extend people's capacity
 
 > How can AI become a partner in human learning, creativity, critical thinking and problem-solving, without taking over the judgment that belongs to us?
 
+## After this program
+
+This program is a foundation. After completing it, you can continue with:
+
+- **The FGCU AI Academy's specialized offerings**, which build on this program for particular audiences and disciplines. Your instructor will tell you which offerings are open each term.
+- **The *Further reading* sections** at the end of each module, which point to textbooks, original papers and frameworks.
+- **The {ref}`landscape-snapshot`**, which is updated every term and shows how tools and rules are changing.
+
 ## About the instructor
 
 **Leandro de Castro, Ph.D.**
@@ -118,7 +134,7 @@ This program takes a **human-centered** view: AI should extend people's capacity
 - Founding Director of the Dendritic Institute for Human-Centered AI and Data Science.
 - Ph.D. from the State University of Campinas (Unicamp), 2001. Teaching since 1995 in Brazil, the United Kingdom and the United States.
 - Research in natural computing, bio-inspired algorithms and machine learning. Author of five books.
-- Recognized among the top 2% most influential researchers in Computer Science worldwide (Stanford University ranking).
+- Listed among the top 2% of researchers in Computer Science worldwide in the Stanford–Elsevier [science-wide author database of standardized citation indicators](https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw) (Ioannidis et al.).
 - Associate Editor of *Discover Artificial Intelligence* and *Evolutionary Intelligence* (Springer Nature).
 
 ## Acknowledgements
@@ -129,6 +145,7 @@ Developed by Leandro de Castro with the Dendritic Institute team, including its 
 
 | Date | Change |
 | --- | --- |
+| December 2026 | Corrections from the December 2026 academic and live-site reviews: scientific and conceptual corrections in all modules; passing criteria and resubmission rule; activity status and time labels; privacy-first workflow in Case 3; reproducible thematic coding; agent permission levels; redrawn timelines and figures; descriptive alternative text; primary sources for legal frameworks |
 | December 2026 | 2027 Edition created: ten modules; new Module 7 (AI Agents and Agentic AI); Ethics moved from the appendix to Module 5; capability-first Module 9; real-scenario Module 10; Landscape Snapshot; framework alignment |
 | 2025 | First edition: eight modules and an ethics appendix |
 
