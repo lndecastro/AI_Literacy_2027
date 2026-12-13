@@ -1,5 +1,5 @@
 # Data notes — coastal_water_quality_2026.csv (SYNTHETIC)
-Synthetic weekly samples at four fictional Southwest Florida sites, June–October 2026, modeled on the format of public monitoring data. Values are not real measurements.
+Synthetic weekly samples at four fictional Southwest Florida sites, June 2 to October 13, 2026, modeled on the format of public monitoring data. Values are not real measurements.
 
 Columns: date; site; salinity (PSU); water temperature (°C); chlorophyll-a (µg/L); nitrate and phosphate (mg/L); Karenia brevis (red tide organism) cell count (cells/L).
 

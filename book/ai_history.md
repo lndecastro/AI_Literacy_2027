@@ -3,7 +3,7 @@
 
 *Last reviewed: December 2026 · Video parts: 3*
 
-Artificial intelligence did not appear with chatbots. It is a seventy-year-old field that has gone through cycles of breakthrough, inflated expectation, disappointment and renewal. Knowing that history is the best protection against both hype and dismissal: it shows which kinds of progress have lasted, and which promises have repeatedly fallen short.
+Artificial intelligence did not appear with chatbots. It is a field formally established in the 1950s that has gone through cycles of breakthrough, inflated expectation, disappointment and renewal. Knowing that history is the best protection against both hype and dismissal: it shows which kinds of progress have lasted, and which promises have repeatedly fallen short.
 
 This module follows three eras: **the Foundation Years (1950–2000)**, **Modern AI Development (2000–2026)** and **the Future Horizon**.
 
@@ -28,7 +28,8 @@ Artificial intelligence was born where philosophy, mathematics and the new scien
 ### The birth of the idea
 
 - In **1950**, **Alan Turing** asked "Can machines think?" in *Computing Machinery and Intelligence*, and proposed the imitation game, later called the **Turing Test**.
-- In **1956**, **John McCarthy** and colleagues organized the **Dartmouth summer workshop**, where the term *artificial intelligence* was adopted. It is usually treated as the founding event of the field.
+- In **1955**, **John McCarthy**, **Marvin Minsky**, **Nathaniel Rochester** and **Claude Shannon** wrote the proposal for a summer research project at Dartmouth College. The term *artificial intelligence* first appeared in that proposal.
+- In **1956**, the **Dartmouth summer workshop** took place. It is usually treated as the founding event of the field.
 - Early pioneers such as **Marvin Minsky**, **Allen Newell** and **Herbert Simon** believed intelligence could be expressed as **symbolic reasoning**: logic, rules and search.
 
 ### Early approaches and expectations
@@ -47,7 +48,7 @@ When expectations outran results, funding and interest fell. These periods are c
 
 During these winters, ideas that would matter later kept developing: **backpropagation** for training neural networks, **genetic algorithms** and **fuzzy logic**. In 1997, IBM's **Deep Blue** defeated world chess champion Garry Kasparov, using search and specialized hardware rather than learning.
 
-![AI milestones, 1950–2000](images/1950_2000.png)
+![Timeline of the Foundation Years, 1950–2000: 1950 Turing proposes the imitation game; 1955 the Dartmouth proposal first uses the term artificial intelligence; 1956 Dartmouth workshop; 1958 Rosenblatt's perceptron; 1966 ELIZA; 1969 Minsky and Papert's Perceptrons; mid-1970s first AI winter; 1980s expert systems; 1986 backpropagation popularized; 1987–1993 second AI winter; 1997 Deep Blue defeats Kasparov](images/Timeline_1950_2000.png)
 
 ## Part II — Modern AI Development (2000–2026)
 
@@ -69,27 +70,31 @@ From 2000, AI was driven by three things growing at once: **data** (from the int
 - **2012:** a deep convolutional network (AlexNet) sharply reduced errors in the ImageNet image-recognition competition, starting the deep learning boom.
 - **2016:** DeepMind's **AlphaGo** defeated Lee Sedol at Go, combining deep learning, reinforcement learning and search.
 - **2017:** the **transformer** architecture was introduced in the paper *Attention Is All You Need*. It became the basis of today's large language models.
-- Deep learning brought large gains in speech recognition, translation and medical imaging, and in 2020 **AlphaFold** reached high accuracy in predicting protein structures.
+- Deep learning brought large gains in speech recognition, translation and medical imaging.
 
 ### The generative AI era (2020–2023)
+
+- **2020:** DeepMind's **AlphaFold** reached high accuracy in predicting protein structures, a landmark for AI in science.
 
 - **2020:** GPT-3 showed that a very large language model could perform many tasks from instructions and a few examples.
 - **2021:** researchers at Stanford introduced the term **foundation model** for large models trained on broad data and adapted to many tasks.
 - **2022:** image generators became widely available, and the release of **ChatGPT** in November brought generative AI to the general public.
-- AI moved from **classification and prediction** to **creation and synthesis** of text, images, audio, video and code.
+- Generative models were not new: researchers had built them for decades. What changed was that capable systems for **creating and synthesizing** text, images, audio, video and code became widely accessible. They added to **classification and prediction**, which remain the most common uses of AI; they did not replace them.
 
 ### Reasoning, agents and regulation (2024–2026)
 
 - **Reasoning models (from 2024):** models trained to spend more computation working through a problem before answering, improving performance in mathematics, science and coding.
 - **Open-weight competition:** models whose trained parameters can be downloaded, from several countries, narrowed the gap with closed models. The release of capable open-weight reasoning models in early 2025 was a notable moment.
-- **Agents:** AI systems began to act, not only respond: browsing the web, operating software, writing and running code and completing multi-step tasks on a user's behalf.
+- **Agents:** intelligent agents have been studied since the early decades of AI. What changed was that widely accessible, LLM-powered systems began to act, not only respond: browsing the web, operating software, writing and running code and completing multi-step tasks on a user's behalf.
 - **Shared standards:** the **Model Context Protocol (MCP)**, introduced in late 2024, became a common way to connect AI systems to tools and data. In December 2025 it was placed under the Linux Foundation's Agentic AI Foundation.
 - **Recognition for AI in science:** the 2024 Nobel Prizes in Physics (Hopfield and Hinton, for foundations of neural networks) and Chemistry (including Hassabis and Jumper, for AlphaFold).
-- **The first wave of AI regulation:** the EU AI Act entered into force in 2024, and governments and agencies published AI policies and literacy frameworks. Module 5 covers these.
+- **The first wave of AI regulation:** the EU AI Act entered into force in 2024, and governments and agencies published AI policies and literacy frameworks. {ref}`module-ethics` covers these.
 
-![AI milestones, 2006 onward](images/2006_2025.png)
+![Timeline of modern AI, 2006–2026, in three eras. Deep learning: 2006 revival of deep networks; 2012 AlexNet; 2014 GANs; 2016 AlphaGo; 2017 the transformer. Generative AI era: 2020 GPT-3 and AlphaFold; 2021 the term foundation model; 2022 ChatGPT and image generators. Reasoning, agents and regulation: 2024 reasoning models, MCP, EU AI Act in force, Nobel Prizes; 2025 open-weight reasoning models, MCP moves to the Linux Foundation; 2026 agents widely available, DOL AI Literacy Framework, EU AI Omnibus](images/Timeline_2006_2026.png)
 
-> AI has shifted from tools that *analyze*, to tools that *create*, to systems that *act*.
+> The capabilities of widely accessible AI systems have expanded from *analyzing* information to *generating* content and, increasingly, *performing tasks* through tools. These capabilities coexist, and they build on decades of earlier AI research.
+
+This is a teaching summary, not a strict historical sequence. Analytical, generative and agentic systems all existed long before they became everyday tools.
 
 ## Part III — The Future Horizon
 
@@ -118,6 +123,8 @@ A human-centered view of AI's future focuses on **augmenting** people rather tha
 
 ## 🛠 Hands-on activity: build a timeline with AI, then check it
 
+*Recommended · about 20 minutes*
+
 1. Ask an AI assistant: *"List ten key milestones in the history of AI from 1950 to today, with years."*
 2. Check every date and name against a reliable source (an encyclopedia, a university page, the original paper).
 3. Mark each milestone as correct, wrong or unverifiable. Note any milestone the AI invented or misdated.
@@ -142,7 +149,7 @@ A human-centered view of AI's future focuses on **augmenting** people rather tha
 1. Alan Turing, 1950.
 2. A period of reduced funding and interest after expectations outran results. The second (late 1980s to early 1990s) followed the failure of expert systems to scale.
 3. The transformer (*Attention Is All You Need*).
-4. Generative AI creates content in response to a request; from 2024, systems increasingly reason at length and act through tools as agents.
+4. In the generative AI era, widely accessible systems mainly created content in response to a request; from 2024, widely accessible systems increasingly reasoned at length and acted through tools as agents. Both kinds of system existed in research before.
 5. Speculative.
 ```
 
@@ -150,13 +157,15 @@ A human-centered view of AI's future focuses on **augmenting** people rather tha
 
 - AI progress has come in cycles; hype has repeatedly outrun results.
 - Data, computing power and algorithms together drove the modern era.
-- Since 2024, the frontier has moved from generating content to reasoning and acting.
+- Since 2024, widely accessible AI has expanded from generating content to reasoning and acting; earlier capabilities remain in use.
 
 > Which period of AI history surprised you most? What does it suggest about how to read today's predictions?
 
 ## Further reading
 
 - Turing, A. M. (1950). Computing Machinery and Intelligence. *Mind*, 59(236), 433–460.
+- McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (1955). *A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence*. Reprinted in *AI Magazine*, 27(4), 12–14 (2006).
+- Jumper, J., et al. (2021). Highly accurate protein structure prediction with AlphaFold. *Nature*, 596, 583–589. https://doi.org/10.1038/s41586-021-03819-2
 - Russell, S., & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson.
 - Mitchell, M. (2019). *Artificial Intelligence: A Guide for Thinking Humans*. Farrar, Straus and Giroux.
 - Vaswani, A., et al. (2017). Attention Is All You Need. *Advances in Neural Information Processing Systems*, 30.

@@ -5,7 +5,7 @@
 
 An AI system can only work with what it can see. **Context** is everything available to the model when it responds or acts: instructions, the conversation so far, attached documents, retrieved information, connected data, saved memory and the results of tools. **Context engineering** is the practice of designing and managing that information environment.
 
-Prompt engineering (Module 6) is about how you phrase a request. Context engineering is about **what surrounds the request**, and it matters even more when agents (Module 7) gather information and act on it over many steps. The central idea of this module: **better context is not more context. It is the right information, from trustworthy sources, in a form the system can use.**
+Prompt engineering ({ref}`module-prompting`) focuses on how you formulate a request, which may include instructions, examples and documents. Context engineering is about **the whole information environment around the request**, including what persists and what is gathered automatically, and it matters even more when agents ({ref}`module-agents`) gather information and act on it over many steps. The central idea of this module: **better context is not more context. It is the right information, from trustworthy sources, in a form the system can use.**
 
 ## Learning objectives
 
@@ -26,7 +26,7 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 
 ### Why context matters
 
-A model's response depends on what is in its **context window** (Module 4). By shaping that context you can:
+A model's response depends on what is in its **context window** ({ref}`module-genai`). By shaping that context you can:
 
 - ground answers in authoritative sources and reduce hallucination;
 - adapt the system to a role, audience and purpose;
@@ -34,17 +34,20 @@ A model's response depends on what is in its **context window** (Module 4). By s
 
 | | Prompt engineering | Context engineering |
 | --- | --- | --- |
-| Focus | Wording of the request | The whole information environment |
-| Scope | One message | Instructions, documents, retrieval, memory, tool results |
-| Goal | A better single response | Consistent, grounded results across tasks and sessions |
+| Focus | Formulating the request: instructions, examples, attached material | Designing and managing the whole information environment |
+| Scope | A request, which may span several messages and include documents and prior exchanges | Everything the system can see over time: instructions, documents, retrieval, memory, tool results |
+| Goal | A better response to the task at hand | Consistent, grounded results across tasks and sessions |
 | Analogy | Writing a recipe | Stocking and organizing the kitchen |
+
+The two overlap: a prompt is part of the context, and many techniques below are used in both.
 
 ### Core techniques
 
-1. **System role design** — define the AI's role and purpose.
+1. **Role design** — define the AI's role and purpose.
    ```
    You are an experienced data storyteller helping a university explain research findings to a general audience. Use clear language and avoid jargon.
    ```
+   Typed into a chat, this is **user-provided role prompting**: it is part of your message, and the model weighs it alongside everything else in the conversation. It is not a **system instruction**. System instructions are set at the application level, by the developer of an application or in a configured assistant or workspace, and are usually given higher priority than user messages. Part III shows where you can set persistent instructions yourself.
 
 2. **Instruction layering** — combine role, task, format and goal. Use the GAO report {download}`Generative AI Use and Management at Federal Agencies <data/gao_25_107653.pdf>`:
    ```
@@ -53,7 +56,7 @@ A model's response depends on what is in its **context window** (Module 4). By s
 
 3. **Priming with examples** — provide a model of what good looks like.
    ```
-   Below is a strong research abstract (Abstract 1). Rewrite Abstract 2 using the same structure and tone.
+   Below is a strong research abstract (Abstract 1, from de Castro, 2007). Rewrite Abstract 2 using the same structure and tone.
 
    Abstract 1: Natural computing is a terminology introduced to encompass three classes of methods: (1) those that take inspiration from nature for the development of novel problem-solving techniques; (2) those that are based on the use of computers to synthesize natural phenomena; and (3) those that employ natural materials (e.g., molecules) to compute. The main fields of research that compose these three branches are the artificial neural networks, evolutionary algorithms, swarm intelligence, artificial immune systems, fractal geometry, artificial life, DNA computing, and quantum computing, among others. This paper provides an overview of the fundamentals of natural computing, particularly the fields listed above, emphasising the biological motivation, some design principles, their scope of applications, current research trends and open problems.
 
@@ -82,7 +85,7 @@ A model's response depends on what is in its **context window** (Module 4). By s
    Analyze the attached bubble charts for the Gapminder and Auto MPG datasets. For each, write a paragraph on what can be observed, referring to specific features of the chart.
    ```
 
-![Key context engineering techniques](images/ContextEngineering.png)
+![Seven core context engineering techniques: role design (in a chat, a user-provided role prompt, not a system instruction), instruction layering, priming with examples, chained prompts, output shaping, exclusions and multimodal context; plus knowledge sources (attached documents, retrieval and connectors), with the note that retrieval is not verification](images/ContextEngineering2027.png)
 
 ## Part II — Knowledge and Information Retrieval
 
@@ -99,7 +102,7 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 | **Retrieval (RAG)** | The system searches a collection or the web and adds relevant passages | A large collection, or current information |
 | **Connectors** | The system reads live data from a service such as email, files or a database | Information that changes and lives in other systems |
 
-Connectors and the Model Context Protocol, the standard many of them use, are explained in {ref}`Module 7 <module-agents>`. Here the focus is on them as **sources of context**: what they bring in, and whether it can be trusted.
+Connectors and the Model Context Protocol, the standard many of them use, are explained in {ref}`module-agents`. Here the focus is on them as **sources of context**: what they bring in, and whether it can be trusted.
 
 ### Retrieval-augmented generation (RAG)
 
@@ -110,7 +113,11 @@ RAG works in two steps:
 
 RAG grounds answers in sources and allows current information, but **retrieval is not verification**. The system may retrieve the wrong passage, a weak source, or nothing relevant, and may still produce a confident answer.
 
-### Exercise 1: RAG in practice
+### Exercise 1 — Source-grounded answering: experiencing the retrieve-and-generate workflow
+
+*Recommended · about 30 minutes*
+
+This exercise lets you experience the **principle** of RAG: first find the relevant passages, then generate an answer from them. It does **not** show how your tool works internally. When you upload a short document, many applications place the whole document in the context window instead of retrieving passages from it, and from the outside you cannot tell which happened. What you practice here, grounding answers in a source and checking quotations, is valuable either way.
 
 Download {download}`Ethics and Governance of AI for Health: Guidance on Large Multi-Modal Models <data/WHO_Ethics_and_Governance_2025.pdf>` (WHO, 2025) and attach it.
 
@@ -120,7 +127,7 @@ Step 2 — Label: Present them under the heading "Retrieved content". Do not par
 Step 3 — Generate: Under "Generated summary", write three sentences on the main challenges, using only the retrieved passages.
 ```
 
-Then: **open the document and check every quotation.** Note any the model altered, merged or invented. Explain how this differs from priming, where you supply the passage yourself.
+Then: **open the document and check every quotation.** Note any the model altered, merged or invented. Explain how this differs from priming, where you supply the passage yourself. Then check your tool's documentation: does it say whether uploaded files are retrieved in passages or read in full?
 
 ## Part III — Persistent and Personalized Context
 
@@ -140,11 +147,22 @@ Some context is set once and reused: in every conversation, for every user of a 
 | **Personalized assistants** | A configured assistant with a role, instructions and a knowledge base, often shared with others | A course assistant that answers questions from the syllabus |
 | **Workspaces (projects)** | A persistent space that groups conversations, files, instructions and sometimes collaborators | A project that holds all materials for a grant proposal |
 
-**Skills** (Module 7) are related but different: a skill is a reusable procedure for one kind of task that an agent loads when needed; personalized instructions apply to every conversation.
+**Skills** ({ref}`module-agents`) are related but different: a skill is a reusable procedure for one kind of task that an agent loads when needed; personalized instructions apply to every conversation.
 
 ### Memory and privacy
 
 Memory makes assistants more useful and also stores information about you. Know whether memory is on, review what is saved, delete what should not be kept, and use temporary or incognito modes for sensitive topics. In shared or organizational tools, ask who else can see stored context.
+
+Four operations are often confused. They are not equivalent, and each tool implements them differently:
+
+| Operation | What it does | What it does not necessarily do |
+| --- | --- | --- |
+| **Removing information from the current context** | Starting a new conversation, or editing out a message, so the model no longer sees it | Delete the stored conversation |
+| **Deleting a stored conversation** | Removes it from your history | Delete facts already saved to memory, or copies the provider keeps for a retention period |
+| **Deleting persistent memory** | Removes saved facts so they are not added to future conversations | Delete the conversations they came from |
+| **Excluding data from future training** | Stops your data being used to train future models | Delete anything already stored, or affect models already trained |
+
+Check your tool's documentation for what each setting actually does.
 
 ### Personalized assistants
 
@@ -173,11 +191,15 @@ Product names change, but the capabilities are similar across major platforms. C
 | --- | --- |
 | Configurable assistant | Save a role, instructions and knowledge for reuse and sharing |
 | Workspace or project | Keep files, instructions and conversations together |
-| Source-grounded notebook | Ask questions answered only from documents you upload |
+| Source-grounded notebook | Ask questions that the tool is designed to answer from documents you upload; answers can still include unsupported content and need checking |
 | Memory | Carry facts about you across conversations |
 | Connectors | Bring in live data from other services |
 
 ### Exercise 2: build a course assistant
+
+*Recommended · about 40 minutes*
+
+Some platforms offer configurable assistants only on paid plans. **No-subscription alternative:** in a normal chat, paste the role and instructions below as your first message, followed by the text of two or three pages of this book, then continue with steps 3–5. Save the instructions in a text file so you can reuse them. You will be practicing the same skill; the only difference is that you must paste the context again in each new conversation.
 
 Create a personalized assistant for the AI Literacy Program using this book's pages as the knowledge base (download pages as PDF from the top menu).
 
@@ -196,7 +218,17 @@ Create a personalized assistant for the AI Literacy Program using this book's pa
 
 ### Exercise 3: set up a workspace for your own project
 
-Create a workspace for a real piece of ongoing work (a course, a research topic, a project at work). Add three to five key documents and instructions. Then test it: ask for a summary of connections across documents, a list of open questions, and a draft update memo. Record what improved compared with an empty conversation.
+*Optional · about 40 minutes*
+
+Create a workspace for a real piece of ongoing work (a course, a research topic, a project at work).
+
+```{important}
+**Check before you upload.** Apply question 2 of the {ref}`responsible-use checklist <responsible-use-checklist>` to every document: *Am I allowed to share this information with this tool?* Do not upload unpublished research data, student or patient records, personnel files, confidential business documents or anything under a non-disclosure agreement unless your institution has approved this tool for that data. If in doubt, use public or synthetic documents instead, such as published papers, public reports or the materials supplied in this book.
+```
+
+**No-subscription alternative:** if your tool has no workspaces or projects, use a normal chat: paste your standing instructions and the key excerpts as the first message, and keep them in a text file to reuse.
+
+Add three to five documents you are authorized to share, and instructions. Then test it: ask for a summary of connections across documents, a list of open questions, and a draft update memo. Record what improved compared with an empty conversation.
 
 ## Part IV — Context Quality and Management
 
@@ -214,7 +246,7 @@ Adding information does not automatically improve results. Context can hurt as e
 | **Outdated** | Old policies, prices or data are treated as current | Date your sources; remove superseded versions |
 | **Incomplete** | Key facts are missing, so the model fills gaps with guesses | Check coverage; tell the model to say what is missing |
 | **Too large** | Important details are overlooked in a very long context | Select, summarize or split; put key instructions where they will be seen |
-| **Malicious** | Hidden instructions in a document or page try to redirect the AI (prompt injection, Module 7) | Treat external content as data, not instructions; review agent actions |
+| **Malicious** | Hidden instructions in a document or page try to redirect the AI (prompt injection, {ref}`module-agents`) | Treat external content as data, not instructions; review agent actions |
 
 ### Practical habits
 
@@ -224,6 +256,8 @@ Adding information does not automatically improve results. Context can hurt as e
 - **Maintain:** review instructions, knowledge bases and memory regularly; remove what is outdated.
 
 ## 🛠 Core activity: fix the context
+
+*Required · about 45 minutes*
 
 Download {download}`the context exercise files <data/context_exercise.zip>`: a small knowledge base for a fictional university student services office. It contains a current policy, an outdated version of the same policy, an FAQ that conflicts with the current policy on one point, and an unrelated document.
 
@@ -248,7 +282,7 @@ Download {download}`the context exercise files <data/context_exercise.zip>`: a s
 5. Name three problems that can make context harmful.
 
 ```{dropdown} Answers
-1. Prompt engineering concerns the wording of the request; context engineering concerns the whole information environment around it.
+1. Prompt engineering concerns how a request is formulated, including its instructions, examples and attached material; context engineering concerns designing and managing the whole information environment the system sees, including persistent instructions, retrieval, memory and tool results.
 2. Retrieve relevant passages, then generate an answer using them. Retrieval can return wrong, weak or irrelevant material, which still needs checking.
 3. For ongoing, evolving work that involves many files and conversations, often with collaborators.
 4. Personalized instructions are standing guidance applied to every conversation; a skill is a reusable procedure an agent loads for a specific kind of task.
@@ -266,6 +300,7 @@ Download {download}`the context exercise files <data/context_exercise.zip>`: a s
 
 ## Further reading
 
+- de Castro, L. N. (2007). Fundamentals of natural computing: an overview. *Physics of Life Reviews*, 4(1), 1–36. https://doi.org/10.1016/j.plrev.2006.10.002
 - Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *Advances in Neural Information Processing Systems*, 33.
 - Liu, N. F., et al. (2024). Lost in the Middle: How Language Models Use Long Contexts. *Transactions of the Association for Computational Linguistics*, 12.
 - U.S. Government Accountability Office (2025). *Artificial Intelligence: Generative AI Use and Management at Federal Agencies* (GAO-25-107653).

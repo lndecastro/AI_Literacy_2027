@@ -1,1 +1,2 @@
-jupyter-book>=1.0,<2.0
+# Tested with this exact version (strict build, December 2026). Update deliberately and re-test.
+jupyter-book==1.0.4.post1

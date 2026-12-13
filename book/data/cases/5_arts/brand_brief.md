@@ -10,3 +10,4 @@ Constraints:
 - All text in images must be checked for spelling.
 - Every final image must be reviewed for accessibility (contrast, readable text) and accompanied by alt text.
 Deliverables: one campaign concept, a tagline, three poster image concepts, one 60-second video storyboard, one volunteer call.
+Poster image concepts are written design concepts. For each, state the intended text and background colors (with a checked contrast ratio) and the alt text the final image should carry. Generating actual images is optional.

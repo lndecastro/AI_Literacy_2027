@@ -6,7 +6,7 @@ Author: Leandro de Castro, Ph.D.
 
 A ten-module Jupyter Book that teaches learners to understand, use, direct, evaluate and responsibly work with AI systems, including generative and agentic AI.
 
-**Live book:** `https://<your-github-username>.github.io/AI_Literacy_2027/` (available after the first successful deployment)
+**Live book:** https://lndecastro.github.io/AI_Literacy_2027/
 
 ## Structure
 
@@ -29,7 +29,7 @@ All pages are in `book/`. Module order is set in `book/_toc.yml`.
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-jupyter-book build book --all
+jupyter-book build book --all -W -n --keep-going   # same strict build as the GitHub Action
 ```
 
 Open `book/_build/html/index.html` in a browser.
@@ -37,6 +37,11 @@ Open `book/_build/html/index.html` in a browser.
 ## Publish
 
 Every push to `main` builds the book and publishes it to GitHub Pages through `.github/workflows/deploy.yml`. Pushes to other branches and pull requests build the book and attach a downloadable preview, without publishing. See `CONTRIBUTING.md` for editing rules.
+
+## Maintenance scripts
+
+- `scripts/build_archives.py` regenerates the downloadable ZIP files from `book/data/cases/` and `book/data/context_exercise/`.
+- `scripts/draw_figures.py` redraws the timeline, learning-strategies and context-engineering figures.
 
 ## License and data
 

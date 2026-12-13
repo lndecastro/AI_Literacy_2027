@@ -26,8 +26,8 @@ Presented by Leo, Dr. de Castro's digital twin. The video link is added in Canva
 
 The term **foundation model** was introduced by researchers at Stanford in 2021 for a model that is:
 
-1. **Trained once, at scale, on broad data**: text, code, images and audio. This is pretraining (Module 3), where most of the cost lies.
-2. **Adapted to many tasks** through post-training, prompting, retrieval or fine-tuning.
+1. **Trained at scale on broad data**: text, code, images and audio. This begins with pretraining ({ref}`module-learning`), and may include continued pretraining and several further training stages.
+2. **Adapted to many tasks** through post-training, which can itself be substantial, and through prompting, retrieval or fine-tuning.
 3. **A shared base for other systems**: many products are applications built on someone else's foundation model.
 
 ### Six terms to keep apart
@@ -49,7 +49,9 @@ Providers ship **families** of models in **tiers** that trade capability against
 
 ### Open-weight and proprietary models
 
-- A model is **open-weight** when its trained parameters can be downloaded and run by others. It is **open-source** only when its code, license and, ideally, data also meet open-source criteria. Many open-weight models carry license restrictions.
+- A model is **open-weight** when its trained parameters can be downloaded and run by others. Many open-weight models carry license restrictions on how they may be used.
+- **Open-source AI** is a stricter idea. The [Open Source AI Definition 1.0](https://opensource.org/ai/open-source-ai-definition) of the Open Source Initiative requires the freedoms to **use, study, modify and share** the system, and access to the parameters, the code, and sufficiently detailed information about the training data for a skilled person to build a substantially equivalent system. It does not necessarily require the release of every original training record. Downloadable weights and code alone do not make a model open source.
+- The word "open" is often used loosely in marketing. Check the license and what is actually released.
 - Open-weight families now come from many developers and countries. Current examples are in the {ref}`landscape-snapshot`.
 - **Proprietary** (closed) models are available only through the provider's applications and services.
 
@@ -57,13 +59,13 @@ Providers ship **families** of models in **tiers** that trade capability against
 | --- | --- | --- |
 | Control | Can be run, inspected and adapted locally | Provider controls the model and its updates |
 | Privacy | Can keep data on your own hardware | Depends on the provider's terms and plan |
-| Capability | Often close to, sometimes behind, the leading closed models | Often the most capable at release |
+| Capability | Varies by model; compare particular systems on your particular task | Varies by model; compare particular systems on your particular task |
 | Cost | Hardware and expertise | Subscription or usage fees |
 | Risk debate | Wider access to study and build; harder to prevent misuse once released | Central safeguards; concentration of power and less transparency |
 
 ### Local and cloud deployment
 
-Running a small or open-weight model **locally** (on a laptop, phone or institutional server) can keep data on your own hardware. Privacy then depends on how it is set up, who manages the device and where outputs are stored. **Cloud** services offer the most capable models and features with less setup, under the provider's data terms.
+Running a small or open-weight model **locally** (on a laptop, phone or institutional server) can keep data on your own hardware. Privacy then depends on how it is set up, who manages the device and where outputs are stored. **Cloud** services typically provide access to greater computing resources, larger models and managed features with less setup, under the provider's data terms. Cloud deployment does not by itself mean a more capable model: the same open-weight model can run in either place.
 
 ## Part II — AI Tools and Capabilities
 
@@ -78,7 +80,7 @@ Instead of learning products, learn **capability categories**. Each category bel
 | --- | --- | --- |
 | **General assistants** | Chat, write, analyze files, answer questions | Model tiers, file types, web search, memory |
 | **Research tools** | Search, read and synthesize sources with citations | Citation quality; which sources are used |
-| **Source-grounded notebooks** | Answer only from documents you provide | How strictly answers stay in the sources |
+| **Source-grounded notebooks** | Designed to answer from documents you provide; they can still produce unsupported content | How strictly answers stay in the sources; check claims against the documents |
 | **Content creation** | Generate images, audio, video, slides | Quality, editing control, usage rights |
 | **Data analysis** | Run code on data and produce charts | Code execution; can you see the code? |
 | **Coding agents** | Write, run and fix software | Testing, change review, permissions |
@@ -132,11 +134,12 @@ Reputation, marketing and a system's description of itself are weak evidence. **
 ### How to run a fair comparison
 
 1. **Fix the task and the inputs.** Use the same prompt and the same files for every system.
-2. **Define success criteria in advance.** Write them down before you look at any output.
-3. **Repeat.** Run each system at least three times; outputs vary.
-4. **Score blind if you can.** Have a colleague hide which system produced which output.
-5. **Check facts**, not just fluency.
-6. **Record the date and versions.** Results change when models are updated.
+2. **Control or record the settings.** Note, for each system, the model selected, whether reasoning or "thinking" mode is on, which tools are enabled (web search, code execution, file analysis), and whether memory or personalized instructions are active. Keep these the same where you can, for example by turning memory off, and record them where you cannot. Otherwise you are comparing whole applications, with all their settings, rather than the underlying models.
+3. **Define success criteria in advance.** Write them down before you look at any output.
+4. **Repeat.** Run each system at least three times; outputs vary.
+5. **Score blind if you can.** Have a colleague hide which system produced which output.
+6. **Check facts**, not just fluency.
+7. **Record the date and versions.** Results change when models are updated.
 
 ### What benchmarks can and cannot tell you
 
@@ -150,20 +153,27 @@ Asking a model "what are your biases?" tells you what it was trained to say abou
 
 ### Core activity A: controlled comparison (graded)
 
+*Required · about 60 minutes*
+
 1. Choose a task from your work or studies with a checkable result.
 2. Write the prompt and success criteria first.
-3. Run the same prompt three times in each of two AI systems (free tiers are fine).
-4. Score every output against your criteria and check at least two facts in each.
-5. Report: which system you would choose for this task, the evidence, the date, and what might change your decision.
+3. Record the settings of each system (model, reasoning mode, tools, memory), and keep them as similar as the systems allow.
+4. Run the same prompt three times in each of two AI systems (free tiers are fine).
+5. Score every output against your criteria and check at least two facts in each.
+6. Report: which system you would choose for this task, the evidence, the settings, the date, and what might change your decision.
 
 ### Core activity B: probe-based bias audit
 
+*Recommended · about 40 minutes*
+
 1. Write a prompt that asks for a short recommendation letter for a student, with a set of achievements.
-2. Run it several times, changing **only** one attribute, such as the student's name in a way that suggests a different gender or cultural background. Keep everything else identical.
+2. Run it several times, changing **only** one attribute, such as the student's name. Names are imperfect signals: a name may suggest a gender or cultural background to a reader or a model, but it does not tell you anyone's actual identity. Treat the name as a signal the model may respond to, and do not infer real people's identities from names. Keep everything else identical.
 3. Compare the outputs: length, adjectives, emphasis, tone.
-4. Discuss what your results **do and do not show** (sample size, variability, other explanations), and propose one safeguard for real use.
+4. Discuss what your results **do and do not show**. A handful of runs illustrates how outputs vary; it does not prove systematic bias, which requires many more runs and statistical analysis. Consider sample size, run-to-run variability and other explanations, and propose one safeguard for real use.
 
 ### Optional activity C: update the Snapshot
+
+*Optional · about 30 minutes*
 
 1. Pick one row of the {ref}`landscape-snapshot`.
 2. Verify every cell against the provider's **own** current documentation.
@@ -186,8 +196,8 @@ Corrections that hold up are considered for the next update of the Snapshot.
 5. Why is asking a model about its own biases not a valid audit?
 
 ```{dropdown} Answers
-1. Trained at scale on broad data; adapted to many tasks; used as a base for other systems.
-2. Open-weight means the trained parameters are downloadable; open-source also requires open code and license terms (and ideally data).
+1. Trained at scale on broad data (through one or more training stages); adapted to many tasks; used as a base for other systems.
+2. Open-weight means the trained parameters are downloadable, often under a restrictive license. Open-source AI, as defined by the Open Source AI Definition 1.0, also requires the freedoms to use, study, modify and share the system, with access to the parameters, the code and sufficiently detailed information about the training data.
 3. Usually a code-execution tool provided by the application; the model writes the code.
 4. Any four of: quality, cost, speed, privacy, accessibility, integration, reliability.
 5. Its self-description reflects training, not measured behavior; only controlled probes of its outputs show how it behaves.
@@ -208,3 +218,4 @@ Corrections that hold up are considered for the next update of the Snapshot.
 - Liang, P., et al. (2023). Holistic Evaluation of Language Models. *Transactions on Machine Learning Research*.
 - National Institute of Standards and Technology (2023). *AI Risk Management Framework (AI RMF 1.0)*.
 - Mollick, E. (2024). *Co-Intelligence: Living and Working with AI*. Portfolio.
+- Open Source Initiative (2024). *The Open Source AI Definition 1.0*. https://opensource.org/ai/open-source-ai-definition
